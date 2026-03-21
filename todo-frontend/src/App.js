@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const API = process.env.REACT_APP_API_URL || "http://localhost:8080";
+const API = process.env.REACT_APP_API_URL || "https://project-todolist-production.up.railway.app";
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem("token"));
