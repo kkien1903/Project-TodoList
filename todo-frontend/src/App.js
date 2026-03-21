@@ -36,7 +36,14 @@ function App() {
   // ================= LOAD TASK =================
   const loadTasks = () => {
     fetch(`${API}/api/tasks`, { headers: { "Authorization": `Bearer ${token}` } })
-      .then(res => res.ok ? res.json() : [])
+      .then(res => {
+        if (res.status === 401) {
+          alert("Phiên đăng nhập không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại!");
+          logout();
+          return [];
+        }
+        return res.ok ? res.json() : [];
+      })
       .then(data => setTasks(data))
       .catch(err => console.error("Error loading tasks:", err));
   };
