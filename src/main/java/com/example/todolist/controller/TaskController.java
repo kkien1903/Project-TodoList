@@ -38,22 +38,22 @@ public class TaskController {
     }
 
     @GetMapping
-    public List<Task> getAll(@RequestHeader("Authorization") String authHeader) {
+    public List<Task> getAll(@RequestHeader(value = "Authorization", required = false) String authHeader) {
         return service.getAll(getUserIdFromToken(authHeader));
     }
 
     @PostMapping
-    public Task create(@RequestHeader("Authorization") String authHeader, @RequestBody Task task) {
+    public Task create(@RequestHeader(value = "Authorization", required = false) String authHeader, @RequestBody Task task) {
         return service.create(task, getUserIdFromToken(authHeader));
     }
 
     @PutMapping("/{id}")
-    public Task update(@RequestHeader("Authorization") String authHeader, @PathVariable Long id, @RequestBody Task task) {
+    public Task update(@RequestHeader(value = "Authorization", required = false) String authHeader, @PathVariable Long id, @RequestBody Task task) {
         return service.update(id, task, getUserIdFromToken(authHeader));
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@RequestHeader("Authorization") String authHeader, @PathVariable Long id) {
+    public void delete(@RequestHeader(value = "Authorization", required = false) String authHeader, @PathVariable Long id) {
         service.delete(id, getUserIdFromToken(authHeader));
     }
 }
