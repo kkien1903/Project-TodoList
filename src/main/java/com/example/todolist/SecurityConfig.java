@@ -1,4 +1,4 @@
-package com.example.todolist.config;
+package com.example.todolist;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
